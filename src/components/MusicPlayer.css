@@ -1,0 +1,593 @@
+
+/* =====================================
+   VOID.FM - SLAYALWAYS MUSIC PLAYER
+===================================== */
+
+.void-player {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 9999;
+  font-family: Inter, sans-serif;
+  color: #fff;
+}
+
+.void-video-shell {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =====================================
+   MINI PLAYER
+===================================== */
+
+
+.void-mini {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 245px;
+  padding: 10px 13px;
+  border-radius: 18px;
+  color: rgb(36, 35, 33);
+  /* Frosted glass */
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+  /* Glass border */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  /* Depth and inner reflections */
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.20),
+    inset 0 1px 1px rgba(255, 255, 255, 0.30),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+
+  position: relative;
+  overflow: hidden;
+
+  animation: voidAppear 0.35s ease;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Subtle glass reflection */
+.void-mini::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    transparent 45%,
+    rgba(168, 85, 247, 0.08)
+  );
+  pointer-events: none;
+}
+
+/* Hover effect */
+.void-mini:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Keep content above reflection */
+.void-mini > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+.void-mini > img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.void-mini-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.void-mini-info strong {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.void-mini-info span {
+  color: #999;
+  font-size: 10px;
+}
+
+.void-mini button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 17px;
+  transition: color 0.2s ease;
+}
+
+.void-mini button:hover {
+  color: #c084fc;
+}
+
+.void-mini button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   EXPANDED PLAYER
+===================================== */
+
+.void-card {
+  width: 290px;
+  max-height: min(75vh, 650px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 18px;
+
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 20, 28, 0.78),
+    rgba(255, 255, 255, 0.06)
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  animation: voidAppear 0.35s ease;
+}
+
+.void-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    transparent 42%,
+    rgba(168, 85, 247, 0.06)
+  );
+  pointer-events: none;
+}
+
+.void-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.void-card::-webkit-scrollbar {
+  width: 4px;
+}
+
+.void-card::-webkit-scrollbar-thumb {
+  background: #a855f7;
+  border-radius: 10px;
+}
+
+/* Header */
+
+.void-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.void-header > span {
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.void-header button {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.void-header button:hover {
+  color: white;
+}
+
+/* =====================================
+   YOUTUBE VIDEO
+===================================== */
+
+.void-video {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.void-video iframe {
+  width: 100%;
+  height: 200px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* =====================================
+   TRACK INFORMATION
+===================================== */
+
+.void-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.void-song img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.void-song h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.void-song p {
+  margin: 5px 0 0;
+  color: #999;
+  font-size: 11px;
+}
+
+/* =====================================
+   WAVEFORM
+===================================== */
+
+.void-wave {
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  margin: 15px 0;
+}
+
+.void-wave span {
+  width: 3px;
+  height: 4px;
+  border-radius: 5px;
+  background: #a855f7;
+  transition: height 0.2s ease;
+}
+
+.void-wave.active span {
+  animation: voidWave 0.7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.035s);
+}
+
+@keyframes voidWave {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 27px;
+  }
+}
+
+/* =====================================
+   PROGRESS BAR
+===================================== */
+
+.void-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  background: #38333f;
+  accent-color: #a855f7;
+}
+
+.void-progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c084fc;
+}
+
+.void-progress::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 50%;
+  background: #c084fc;
+}
+
+.void-progress:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.void-time {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #999;
+  font-size: 10px;
+}
+
+/* =====================================
+   PLAYBACK CONTROLS
+===================================== */
+
+.void-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin: 20px 0;
+}
+
+.void-controls button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.void-controls button:hover {
+  color: #c084fc;
+  transform: scale(1.12);
+}
+
+.void-controls .void-play {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: none;
+  color: blue;
+  font-size: 18px;
+  box-shadow: 0 0 22px rgba(115, 98, 131, 0.4);
+}
+
+.void-controls .void-play:hover {
+  background: whitesmoke;
+  color: white;
+}
+
+/* =====================================
+   VOLUME
+===================================== */
+
+.void-volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.void-volume input {
+  flex: 1;
+  width: 100%;
+  accent-color: rgb(16, 126, 126);
+  cursor: pointer;
+}
+
+/* =====================================
+   PLAYLIST
+===================================== */
+
+.void-list-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 0 5px;
+
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.void-list-toggle span {
+  color: #c084fc;
+  font-size: 18px;
+}
+
+.void-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.void-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.void-list button:hover {
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.void-list button.selected {
+  background: rgba(168, 85, 247, 0.16);
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.void-list img {
+  width: 37px;
+  height: 37px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.void-list button div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.void-list strong {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.void-list button div span {
+  color: #999;
+  font-size: 10px;
+}
+
+.void-list button > span {
+  color: #c084fc;
+  font-size: 13px;
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.void-error {
+  color: #f87171;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.void-card footer {
+  margin-top: 20px;
+  color: #666;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.material-symbols-outlined{
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes voidAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes voidExpand {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 480px) {
+  .void-player {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .void-mini {
+    width: min(245px, calc(100vw - 24px));
+    box-sizing: border-box;
+  }
+
+  .void-card {
+    width: min(290px, calc(100vw - 24px));
+    box-sizing: border-box;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .void-mini,
+  .void-card,
+  .void-wave span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
