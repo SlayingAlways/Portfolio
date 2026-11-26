@@ -1,16 +1,48 @@
-# React + Vite
+ # Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio website built with React to showcase your work, skills, and contact information.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive design for desktop and mobile
+- Dedicated sections for your introduction, skills, projects, and contact details
+- Simple content and styling customization
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js (LTS recommended)
+- npm
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Install and run
+
+```bash
+git clone <repository-url>
+cd react-portfolio-01
+npm install
+npm run dev
+```
+
+Open the local address shown in the terminal. Check `package.json` if this project uses a different development script.
+
+## Customize
+
+Replace the example content with your own bio, skills, project descriptions, images, and social/contact links. Update the styles to match your personal brand.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+## License
+
+No license is used, use it freely without any worries.
+
+## Contact
+
+If you want to contact me , then message me.
+<br/>
+<a href="https://instagram.com/guru.jpg" style="display:inline-block; padding:10px 24px; background:linear-gradient(45deg,#833AB4,#FD1D1D,#FCB045); color:#fff; border:none; border-radius:25px;text-decoration:none; font-weight:bold;">Instagram</a>
+<a href="mailto:workwithgurupm@gmail.com" style="display:inline-block;padding:10px 24px;background:#EA4335;color:#fff;border:none;border-radius:25px;text-decoration:none;font-weight:bold;">Gmail</a>      
